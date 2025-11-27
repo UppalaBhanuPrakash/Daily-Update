@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="res"></div>
+    <script>
+       const users = {
+  name: ["bhanu", "prakash"],
+  id: 1,
+  address: {
+    city: "karimnagar",
+    state: "Hyderabad",
+    pincode: { number: "505001" }
+  },
+  person: 1
+};
+let html=''
+for(let user in users){
+ html+=`<p><strong>${user}</strong>:${JSON.stringify(users[user])}</p>`
+
+ if(Array.isArray(users[user])){
+    users[user].forEach((ele)=>{
+      html+=`<p>${ele}<p>`
+    })
+ }else if (typeof value === "object"){
+    for(let ele of users[user]){
+        html+=`<p>users[user][ele]<p>`
+    }
+ }
+}
+document.getElementById("res").innerHTML=html
+    </script>
+</body>
+</html>
